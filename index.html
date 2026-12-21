@@ -8,7 +8,10 @@
 :root{--red:#d71920;--navy:#102b55;--blue:#1767ad;--muted:#6b7890}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#182338;background:linear-gradient(180deg,#eaf5ff,#fff 48%,#f3f8ff);min-height:100vh}
-.snow{position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#b9d9f7 1px,transparent 2px);background-size:54px 54px,83px 83px;background-position:0 0,25px 35px}
+.snow{position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#b9d9f7 1px,transparent 2px);background-size:54px 54px,83px 83px;background-position:0 0,25px 35px;z-index:5;overflow:hidden}
+.snowflake{position:absolute;top:-12vh;left:var(--x);color:#8bbce8;font-size:var(--size);opacity:var(--opacity);text-shadow:0 0 7px #fff;animation:snowfall var(--duration) linear var(--delay) infinite;will-change:transform}
+@keyframes snowfall{0%{transform:translate3d(0,-12vh,0) rotate(0deg)}50%{transform:translate3d(var(--drift),55vh,0) rotate(180deg)}100%{transform:translate3d(0,115vh,0) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.snowflake{animation:none;display:none}}
 .wrap{max-width:900px;margin:32px auto;padding:0 16px 36px;position:relative}
 header{background:linear-gradient(115deg,#b90e18,#e51e27);color:white;border-radius:22px 22px 0 0;padding:24px 28px;box-shadow:0 12px 30px #9e1c2525;overflow:hidden;position:relative}
 .brand{font-size:clamp(25px,5vw,39px);font-weight:900;line-height:1.05;letter-spacing:.02em}
@@ -92,6 +95,26 @@ footer{text-align:center;color:#8491a3;font-size:12px;margin:22px 0 0;line-heigh
 </div>
 <script>
 (() => {
+  const snowLayer = document.querySelector('.snow');
+  if (snowLayer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const flakes = 32;
+    for (let i = 0; i < flakes; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'snowflake';
+      flake.textContent = Math.random() > 0.5 ? '❄' : '❅';
+      flake.style.setProperty('--x', (Math.random() * 100) + 'vw');
+      flake.style.setProperty('--size', (10 + Math.random() * 14) + 'px');
+      flake.style.setProperty('--opacity', (0.35 + Math.random() * 0.55).toFixed(2));
+      flake.style.setProperty('--duration', (12 + Math.random() * 16) + 's');
+      flake.style.setProperty('--delay', (-Math.random() * 28) + 's');
+      flake.style.setProperty('--drift', (-35 + Math.random() * 70) + 'px');
+      snowLayer.appendChild(flake);
+    }
+  }
+})();
+</script>
+<script>
+(() => {
   // Часова шкала у часовому поясі України (UTC+2 взимку).
   const milestones = [
     {date:'2026-12-22T02:30:00+02:00', pct:5, title:'Посилку прийнято в резиденції Діда Мороза', detail:'Старт відстеження. Подарунок зареєстровано та передано ельфам.', icon:'🎅'},
@@ -105,7 +128,7 @@ footer{text-align:center;color:#8491a3;font-size:12px;margin:22px 0 0;line-heigh
     {date:'2026-12-30T09:34:00+02:00', pct:78, title:'Посилка прямує до Миколаєва', detail:'Наступна зупинка — місто отримувача.', icon:'🚚'},
     {date:'2026-12-31T15:19:00+02:00', pct:89, title:'Прибула до Миколаєва', detail:'Посилка вже у місті. Готується до святкової доставки.', icon:'📍'},
     {date:'2026-12-31T18:00:00+02:00', pct:96, title:'Кур’єр Діда Мороза вирушив до Андрія', detail:'Останній етап — подарунок зовсім поруч!', icon:'🎅'},
-    {date:'2027-01-01T00:01:00+02:00', pct:100, title:'Доставлено Андрію! 🎁', detail:'Час відкривати подарунок. З Новим роком!', icon:'🎁'}
+    {date:'2027-01-01T00:01:00+02:00', pct:100, title:'Доставлено Андрію!', detail:'Час відкривати подарунок. З Новим роком!', icon:'🎁'}
   ];
   const target = milestones.map(x => ({...x, time:Date.parse(x.date)}));
   const $ = id => document.getElementById(id);
@@ -141,7 +164,7 @@ footer{text-align:center;color:#8491a3;font-size:12px;margin:22px 0 0;line-heigh
       const date=new Date(item.time).toLocaleString('uk-UA',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
       const el=document.createElement('div');
       el.className='step'+(reached?' done':'')+(current?' current':'');
-      const dot=document.createElement('div'); dot.className='dot'; dot.textContent=(i===target.length-1)?'12':(reached?'✓':String(i+1));
+      const dot=document.createElement('div'); dot.className='dot'; dot.textContent=(i===target.length-1)?'🎁':(reached?'✓':String(i+1));
       const body=document.createElement('div');
       const h=document.createElement('h3'); h.textContent=item.title;
       const desc=document.createElement('p'); desc.textContent=date+' — '+item.detail;
