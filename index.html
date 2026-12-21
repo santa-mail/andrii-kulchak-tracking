@@ -162,7 +162,12 @@ footer{text-align:center;color:#8491a3;font-size:12px;margin:22px 0 0;line-heigh
   function renderTimeline(now){
     const host=$('timeline');
     host.innerHTML='';
-    target.forEach((item,i)=>{
+    // Show only milestones whose scheduled time has arrived.
+    // Before tracking starts, show only the first planned milestone.
+    let visibleCount = target.filter(item => now >= item.time).length;
+    if(visibleCount === 0) visibleCount = 1;
+
+    target.slice(0, visibleCount).forEach((item,i)=>{
       const reached=now>=item.time;
       const current=reached && (i===target.length-1 || now<target[i+1].time);
       const date=new Date(item.time).toLocaleString('uk-UA',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
