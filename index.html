@@ -81,16 +81,7 @@ footer{text-align:center;color:#8491a3;font-size:12px;margin:22px 0 0;line-heigh
   </section>
   <section class="card">
     <div class="label" style="margin-bottom:16px">Історія переміщення</div>
-    <div class="timeline" id="timeline">
-      <div class="step"><div class="dot">1</div><div><h3>Прийнято в резиденції Діда Мороза</h3><p>22.12 о 02:30 — старт відстеження та приймання посилки.</p></div></div>
-      <div class="step"><div class="dot">2</div><div><h3>Упаковка подарунка</h3><p>22.12 — ельфи готують посилку.</p></div></div>
-      <div class="step"><div class="dot">3</div><div><h3>Сортування на Північному полюсі</h3><p>24.12 — перевірка адреси та святкова печатка.</p></div></div>
-      <div class="step"><div class="dot">4</div><div><h3>Передано команді ельфів</h3><p>26.12 — підготовка до далекої подорожі.</p></div></div>
-      <div class="step"><div class="dot">5</div><div><h3>Відправлено в Україну</h3><p>28.12 — олені вирушили в дорогу.</p></div></div>
-      <div class="step"><div class="dot">6</div><div><h3>Прибуло до Миколаєва</h3><p>30.12 — останній пункт перед доставкою.</p></div></div>
-      <div class="step"><div class="dot">7</div><div><h3>Кур'єр Діда Мороза в дорозі</h3><p>31.12 — подарунок уже близько!</p></div></div>
-      <div class="step"><div class="dot">🎁</div><div><h3>Доставлено Андрію</h3><p>01.01.2027 о 00:01 — час відкривати подарунок!</p></div></div>
-    </div>
+    <div class="timeline" id="timeline"></div>
   </section>
   <div class="delivery">
     <div class="emoji">📍</div>
@@ -103,14 +94,18 @@ footer{text-align:center;color:#8491a3;font-size:12px;margin:22px 0 0;line-heigh
 (() => {
   // Часова шкала у часовому поясі України (UTC+2 взимку).
   const milestones = [
-    {date:'2026-12-22T02:30:00+02:00', pct:10, status:'🎅 Посилку прийнято в резиденції Діда Мороза'},
-    {date:'2026-12-23T12:00:00+02:00', pct:25, status:'🎁 Ельфи пакують подарунок для Андрія'},
-    {date:'2026-12-24T00:00:00+02:00', pct:40, status:'❄️ Посилка проходить сортування на Північному полюсі'},
-    {date:'2026-12-26T00:00:00+02:00', pct:55, status:'🧝 Посилку передано команді ельфів'},
-    {date:'2026-12-28T00:00:00+02:00', pct:70, status:'🛷 Посилка вирушила в Україну'},
-    {date:'2026-12-30T00:00:00+02:00', pct:85, status:'📍 Посилка прибула до Миколаєва'},
-    {date:'2026-12-31T12:00:00+02:00', pct:95, status:'🎅 Кур’єр Діда Мороза вже прямує до Андрія'},
-    {date:'2027-01-01T00:01:00+02:00', pct:100, status:'🎉 Посилку доставлено! З Новим роком, Андрію!'}
+    {date:'2026-12-22T02:30:00+02:00', pct:5, title:'Посилку прийнято в резиденції Діда Мороза', detail:'Старт відстеження. Подарунок зареєстровано та передано ельфам.', icon:'🎅'},
+    {date:'2026-12-23T08:47:00+02:00', pct:14, title:'Подарунок запаковано', detail:'Ельфи підібрали святкове пакування та підготували подарунок.', icon:'🎁'},
+    {date:'2026-12-24T11:23:00+02:00', pct:23, title:'Сортування на Північному полюсі', detail:'Посилка пройшла перевірку та отримала різдвяну печатку.', icon:'❄️'},
+    {date:'2026-12-25T09:16:00+02:00', pct:32, title:'Передано до чарівного логістичного центру', detail:'Подарунок внесено до списку святкових відправлень.', icon:'📦'},
+    {date:'2026-12-26T14:38:00+02:00', pct:41, title:'Підготовка саней', detail:'Олені та команда помічників готуються до подорожі.', icon:'🦌'},
+    {date:'2026-12-27T10:52:00+02:00', pct:50, title:'Посилка залишила Північний полюс', detail:'Сани вирушили за маршрутом до України.', icon:'🛷'},
+    {date:'2026-12-28T16:07:00+02:00', pct:59, title:'Перетин святкового маршруту', detail:'Посилка продовжує подорож у напрямку України.', icon:'🌍'},
+    {date:'2026-12-29T12:41:00+02:00', pct:68, title:'Прибуття в Україну', detail:'Подарунок прибув до українського сортувального центру.', icon:'🇺🇦'},
+    {date:'2026-12-30T09:34:00+02:00', pct:78, title:'Посилка прямує до Миколаєва', detail:'Наступна зупинка — місто отримувача.', icon:'🚚'},
+    {date:'2026-12-31T15:19:00+02:00', pct:89, title:'Прибула до Миколаєва', detail:'Посилка вже у місті. Готується до святкової доставки.', icon:'📍'},
+    {date:'2026-12-31T18:00:00+02:00', pct:96, title:'Кур’єр Діда Мороза вирушив до Андрія', detail:'Останній етап — подарунок зовсім поруч!', icon:'🎅'},
+    {date:'2027-01-01T00:01:00+02:00', pct:100, title:'Доставлено Андрію! 🎁', detail:'Час відкривати подарунок. З Новим роком!', icon:'🎁'}
   ];
   const target = milestones.map(x => ({...x, time:Date.parse(x.date)}));
   const $ = id => document.getElementById(id);
@@ -132,17 +127,25 @@ footer{text-align:center;color:#8491a3;font-size:12px;margin:22px 0 0;line-heigh
     pct=Math.floor(pct);
     $('progressBar').style.width=pct+'%';
     $('percent').textContent=pct+'%';
-    $('statusText').textContent=now < target[0].time ? '⏳ Відстеження розпочнеться 22.12.2026 о 02:30' : left.status;
+    $('statusText').textContent=now < target[0].time ? '⏳ Відстеження розпочнеться 22.12.2026 о 02:30' : (left.pct>=100 ? '🎉 Посилку доставлено Андрію!' : '📦 ' + left.title);
     $('celebrate').style.display=pct>=100?'block':'none';
+    renderTimeline(now);
     $('countdown').textContent=pct>=100?'Подарунок успішно вручено!': 'До святкової доставки: '+formatRemaining(Math.max(0,target[target.length-1].time-now));
-    const steps=[...document.querySelectorAll('.step')];
-    steps.forEach((el,i)=>{
-      const stepPct=[10,25,40,55,70,85,95,100][i];
-      el.classList.toggle('done',pct>=stepPct);
-      el.classList.toggle('current',pct<stepPct && (i===0 || pct>=[0,10,25,40,55,70,85,95][i]));
-      const dot=el.querySelector('.dot');
-      if(pct>=stepPct) dot.textContent='✓';
-      else dot.textContent=i===7?'🎁':String(i+1);
+  }
+  function renderTimeline(now){
+    const host=$('timeline');
+    host.innerHTML='';
+    target.forEach((item,i)=>{
+      const reached=now>=item.time;
+      const current=reached && (i===target.length-1 || now<target[i+1].time);
+      const date=new Date(item.time).toLocaleString('uk-UA',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+      const el=document.createElement('div');
+      el.className='step'+(reached?' done':'')+(current?' current':'');
+      const dot=document.createElement('div'); dot.className='dot'; dot.textContent=(i===target.length-1)?'12':(reached?'✓':String(i+1));
+      const body=document.createElement('div');
+      const h=document.createElement('h3'); h.textContent=item.title;
+      const desc=document.createElement('p'); desc.textContent=date+' — '+item.detail;
+      body.append(h,desc); el.append(dot,body); host.append(el);
     });
   }
   function formatRemaining(ms){
