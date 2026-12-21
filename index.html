@@ -121,7 +121,7 @@ footer{text-align:center;color:#8491a3;font-size:12px;margin:22px 0 0;line-heigh
 (() => {
   // Часова шкала у часовому поясі України (UTC+2 взимку).
   const milestones = [
-    {date:'2026-12-22T02:30:00+02:00', pct:5, title:'Лист прийнято в резиденції Діда Мороза', detail:'Старт відстеження. Подарунок зареєстровано та передано ельфам.', icon:'🎅'},
+    {date:'2026-12-22T02:30:00+02:00', pct:5, title:'Лист прийнято в резиденції Діда Мороза', detail:'Старт відстеження. Подарунок зареєстровано та передано ельфам.', icon:'✉️'},
     {date:'2026-12-23T08:47:00+02:00', pct:14, title:'Подарунок запаковано', detail:'Ельфи підібрали святкове пакування та підготували подарунок.', icon:'🎁'},
     {date:'2026-12-24T11:23:00+02:00', pct:23, title:'Сортування на Північному полюсі', detail:'Посилка пройшла перевірку та отримала різдвяну печатку.', icon:'❄️'},
     {date:'2026-12-25T09:16:00+02:00', pct:32, title:'Передано до чарівного логістичного центру', detail:'Подарунок внесено до списку святкових відправлень.', icon:'📦'},
@@ -175,7 +175,7 @@ footer{text-align:center;color:#8491a3;font-size:12px;margin:22px 0 0;line-heigh
       el.className='step'+(reached?' done':'')+(current?' current':'');
       const dot=document.createElement('div'); dot.className='dot'; dot.textContent=(i===target.length-1)?'12':(reached?'✓':String(i+1));
       const body=document.createElement('div');
-      const h=document.createElement('h3'); h.textContent=item.title + (i===target.length-1 ? ' 🎁' : '');
+      const h=document.createElement('h3'); h.textContent=(i===target.length-1 ? item.title + ' 🎁' : item.icon + ' ' + item.title);
       const desc=document.createElement('p'); desc.textContent=date+' — '+item.detail;
       body.append(h,desc); el.append(dot,body); host.append(el);
     });
